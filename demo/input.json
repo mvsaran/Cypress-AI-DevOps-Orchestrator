@@ -1,0 +1,85 @@
+{
+    "repo": "acme-corp/frontend",
+    "branch": "feature/checkout-redesign",
+    "ci_provider": "GitHub Actions",
+    "base_url": "https://staging.acme.com",
+    "commit_sha": "a3f1c28b9d4e7f2c1a0b5d8e3f6c9a2d7b4e1f8",
+    "pr_title": "feat: redesign checkout flow with new payment widget",
+    "pr_description": "Refactors the checkout page to use the new PaymentWidget component. Removes legacy iframe-based payment form. Updates CSS grid layout and adds input validation.",
+    "git_diff": "diff --git a/src/components/CheckoutPage.jsx b/src/components/CheckoutPage.jsx\n--- a/src/components/CheckoutPage.jsx\n+++ b/src/components/CheckoutPage.jsx\n@@ -45,7 +45,7 @@ export default function CheckoutPage() {\n-  <iframe id='payment-frame' src='/legacy-payment' />\n+  <PaymentWidget onSuccess={handlePaymentSuccess} />\n",
+    "changed_files": [
+        "src/components/CheckoutPage.jsx",
+        "src/components/PaymentWidget.jsx",
+        "src/hooks/usePayment.js",
+        "src/styles/checkout.css"
+    ],
+    "total_tests": 48,
+    "passed": 42,
+    "failed": 4,
+    "skipped": 2,
+    "duration_seconds": 187,
+    "failures": [
+        {
+            "test_name": "should complete payment with valid credit card",
+            "spec_file": "cypress/e2e/checkout/payment.spec.cy.js",
+            "failed_step": "cy.get('[data-cy=payment-submit-btn]').click()",
+            "error_stack": "AssertionError: Timed out retrying after 10000ms: Expected to find element: '[data-cy=payment-submit-btn]', but never found it.\n  at Context.<anonymous> (checkout/payment.spec.cy.js:88:12)",
+            "console_log_excerpt": "PaymentWidget: initialized\nPaymentWidget: form rendered\nCheckout: waiting for payment confirmation...",
+            "network_failures": "",
+            "dom_snapshot": "<div class='payment-widget'><form class='pw-form'><input name='card' /><button class='pw-submit-btn'>Pay Now</button></form></div>",
+            "screenshot_text": "Payment form visible. 'Pay Now' button present but test selector [data-cy=payment-submit-btn] not found.",
+            "video_notes": "Form renders correctly. Button click never triggers — selector mismatch suspected."
+        },
+        {
+            "test_name": "should display order summary before payment",
+            "spec_file": "cypress/e2e/checkout/order-summary.spec.cy.js",
+            "failed_step": "cy.get('#order-total').should('contain', '$149.99')",
+            "error_stack": "AssertionError: expected '<div#order-total>' to contain '$149.99' but got '$0.00'\n  at Context.<anonymous> (checkout/order-summary.spec.cy.js:55:22)",
+            "console_log_excerpt": "OrderSummary: loaded\nusePayment: initial state — total: 0\nWARN: usePayment hook did not receive cart data on mount",
+            "network_failures": "GET /api/cart 200 OK",
+            "dom_snapshot": "<div id='order-total'>$0.00</div>",
+            "screenshot_text": "Order total shows $0.00 but expected $149.99",
+            "video_notes": "Cart API returned 200 but order total never updated in the UI"
+        },
+        {
+            "test_name": "should apply promo code discount",
+            "spec_file": "cypress/e2e/checkout/promo-code.spec.cy.js",
+            "failed_step": "cy.get('[data-cy=promo-input]').type('SAVE20')",
+            "error_stack": "CypressError: Timed out retrying after 10000ms: Expected to find element: '[data-cy=promo-input]', but never found it.\n  at Context.<anonymous> (checkout/promo-code.spec.cy.js:34:5)",
+            "console_log_excerpt": "CheckoutPage: mounted\nPromoSection: component not rendered (feature flag PROMO_ENABLED=false)",
+            "network_failures": "",
+            "dom_snapshot": "<div class='checkout-page'><!-- PromoSection not mounted --></div>",
+            "screenshot_text": "Promo code input not visible on page. Feature flag may be disabled.",
+            "video_notes": "Promo section never mounts — possible feature flag issue in staging"
+        },
+        {
+            "test_name": "should load checkout page within 3 seconds",
+            "spec_file": "cypress/e2e/checkout/performance.spec.cy.js",
+            "failed_step": "cy.get('.checkout-container').should('be.visible')",
+            "error_stack": "AssertionError: Timed out retrying after 10000ms: Expected to find element: '.checkout-container' to be 'visible', but it was 'hidden'\n  at Context.<anonymous> (checkout/performance.spec.cy.js:19:8)",
+            "console_log_excerpt": "Network idle: false after 5000ms\nSlowNetworkConditions: 3G throttling active",
+            "network_failures": "GET /api/products 504 Gateway Timeout",
+            "dom_snapshot": "<div class='checkout-container' style='display:none'>Loading...</div>",
+            "screenshot_text": "Checkout container hidden — spinner visible — 504 timeout",
+            "video_notes": "504 Gateway Timeout on /api/products. Page stuck in loading state."
+        }
+    ],
+    "previous_failures_summary": "payment.spec.cy.js failed 1 time in last 20 runs. promo-code.spec.cy.js is a new spec added in this PR.",
+    "known_flaky_tests": [
+        "should load checkout page within 3 seconds"
+    ],
+    "recent_pipeline_incidents": "Staging API experienced 504 errors on 2026-02-28 due to database connection pool exhaustion. Resolved at 18:30 UTC.",
+    "spec_list": [
+        "cypress/e2e/checkout/payment.spec.cy.js",
+        "cypress/e2e/checkout/order-summary.spec.cy.js",
+        "cypress/e2e/checkout/promo-code.spec.cy.js",
+        "cypress/e2e/checkout/performance.spec.cy.js",
+        "cypress/e2e/auth/login.spec.cy.js",
+        "cypress/e2e/auth/register.spec.cy.js",
+        "cypress/e2e/cart/add-to-cart.spec.cy.js",
+        "cypress/e2e/cart/remove-item.spec.cy.js",
+        "cypress/e2e/product/product-listing.spec.cy.js",
+        "cypress/e2e/product/product-detail.spec.cy.js",
+        "cypress/e2e/smoke/critical-paths.spec.cy.js"
+    ]
+}
