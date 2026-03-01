@@ -1,0 +1,43 @@
+name: CI/CD AI Orchestrator Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  orchestrator-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 🛰️ Checkout Code
+        uses: actions/checkout@v4
+
+      - name: 🟢 Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: 📦 Install Dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: 🤖 Run AI-Powered Pipeline (Layer 4 Enforcement)
+        env:
+          # These secrets must be configured in GitHub Repo Settings -> Secrets
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          AI_PROVIDER: openai
+          AI_MODEL: gpt-4o
+          CI: true
+        # This is where 'Layer 4' (Enforcement) happens. 
+        # If 'npm run pipeline' exits with 1 (Decision Agent says BLOCK), 
+        # the entire workflow stops here and the PR is blocked.
+        run: npm run pipeline
+
+      - name: 📊 Upload AI Insights Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-orchestrator-reports
+          path: cypress/reports/
