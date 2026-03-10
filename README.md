@@ -176,83 +176,6 @@ The system mimics a senior QA engineering team through a specialized workflow:
 
 ---
 
-## 🧠 How OpenAI Mitigates the Issues
-
-This orchestrator leverages **OpenAI (GPT-4o)** via a structured, Tri-Agent Architecture to mitigate triage burdens:
-
-### 1️⃣ The Planner Agent
-When Cypress fails, the Planner acts as the initial dispatcher. It looks at the Mochawesome JSON output and determines what happened:
-- *What test failed?*
-- *What was the exact error message?*
-- *Is this a known flaky test path?*
-- *Are there missing artifacts (like a missing DOM snapshot) that are needed for full context?*
-
-### 2️⃣ The Analyzer Agent
-The Analyzer receives the Planner's findings and acts as the senior QA debugging engineer. It uses GPT-4o's deep understanding of web technologies and Cypress architecture to determine the **root cause**:
-- It reads the stack trace (e.g., `Timed out retrying after 8000ms: expected '<h1>' to be 'visible'`).
-- It looks at the surrounding context (e.g., `parent <div#page-products.hidden> has CSS property: display: none`).
-- **Mitigation:** It accurately concludes whether this is a genuine application bug, an outdated Cypress selector, or a network timeout flake.
-
-### 3️⃣ The Decision Agent
-The Decision Agent acts as the Release Manager. Taking the Analyzer's root cause analysis, it programmatically assigns a pipeline action:
-- `PASS_WITH_WARNINGS`: If the AI determines the failure was purely cosmetic or a known harmless flake.
-- `RERUN`: If the AI suspects a transient network failure or timeout.
-- `QUARANTINE`: If the test is completely broken and should be temporarily skipped in future runs to unblock the team.
-- `BLOCK`: If the AI determines a critical user journey (e.g., the checkout process) is genuinely broken.
-
----
-
-## 🚀 How AI Helps Your DevOps Team
-
-By integrating OpenAI into the immediate aftermath of a Cypress run, development teams experience massive productivity gains:
-
-- **Zero-Touch Triage:** Developers don't need to manually read logs for every red build. The AI immediately replies with a clear explanation of *why* it broke.
-- **Automated PR Comments:** The orchestrator outputs formatting ready to be posted directly to GitHub/GitLab PRs via comment summaries, so the developer sees the AI's root cause analysis natively in their version control platform.
-- **Smart CI Gates:** Instead of strictly returning `exit 1` on any failure, the pipeline can be configured to intelligently allow merges for minor test breaks while strictly blocking outages.
-- **Reduced Flake Frustration:** By identifying and categorizing transient flakes automatically, team morale improves and trust in the test suite is restored.
-
----
-
-## 🛠️ Quick Start
-
-To see the pipeline in action natively on your machine:
-
-1. **Install Dependencies**
-   ```bash
-   npm install --legacy-peer-deps
-   npm install cypress --save --legacy-peer-deps
-   ```
-
-2. **Configure OpenAI**
-   Create a `.env` file in the root directory:
-   ```env
-   AI_PROVIDER=openai
-   OPENAI_API_KEY=sk-proj-your-api-key-here
-   AI_MODEL=gpt-4o
-   ```
-
-3. **Run the AI Pipeline**
-   ```bash
-   npm run pipeline
-   ```
-
-4. **View the Visual Dashboard**
-   ```bash
-   npm run dashboard
-   ```
-   *Open: [http://localhost:4000/dashboard.html](http://localhost:4000/dashboard.html)*
-
----
-
-## 📖 Key Commands
-
-| Command | Description |
-| :--- | :--- |
-| `npm run pipeline` | **Main Entry Point**: Starts App → Runs Cypress → Runs AI → Final Decision. |
-| `npm run dashboard` | Starts the Demo App and serves the **Visual AI Insights Dashboard**. |
-| `npm run app` | Starts only the Demo E-Commerce App on port 4000. |
-| `npm run cypress:run` | Executes Cypress tests in headless mode (Standard Cypress output). |
-
 
 ---
 
@@ -347,83 +270,98 @@ AIPoweredDevOps/
 
 ---
 
-## 🧠 How OpenAI Mitigates the Issues
+---
 
-This orchestrator leverages **OpenAI (GPT-4o)** via a structured, Tri-Agent Architecture to mitigate triage burdens:
+## 🛠️ Step-by-Step: How to Use the Project
 
-### 1️⃣ The Planner Agent
-When Cypress fails, the Planner acts as the initial dispatcher. It looks at the Mochawesome JSON output and determines what happened:
-- *What test failed?*
-- *What was the exact error message?*
-- *Is this a known flaky test path?*
-- *Are there missing artifacts (like a missing DOM snapshot) that are needed for full context?*
+Follow these instructions to get the **Cypress AI DevOps Orchestrator** up and running on your local machine.
 
-### 2️⃣ The Analyzer Agent
-The Analyzer receives the Planner's findings and acts as the senior QA debugging engineer. It uses GPT-4o's deep understanding of web technologies and Cypress architecture to determine the **root cause**:
-- It reads the stack trace (e.g., `Timed out retrying after 8000ms: expected '<h1>' to be 'visible'`).
-- It looks at the surrounding context (e.g., `parent <div#page-products.hidden> has CSS property: display: none`).
-- **Mitigation:** It accurately concludes whether this is a genuine application bug, an outdated Cypress selector, or a network timeout flake.
+### 📝 1. Prerequisites
+Ensure you have the following installed:
+*   **Node.js**: Version 16.0.0 or higher.
+*   **NPM**: Usually bundled with Node.js.
+*   **Git**: To clone the repository.
+*   **API Key**: An [OpenAI API Key](https://platform.openai.com/api-keys) OR a [Google Gemini API Key](https://aistudio.google.com/app/apikey). (Optional: The system will fall back to rule-based logic if no key is provided).
 
-### 3️⃣ The Decision Agent
-The Decision Agent acts as the Release Manager. Taking the Analyzer's root cause analysis, it programmatically assigns a pipeline action:
-- `PASS_WITH_WARNINGS`: If the AI determines the failure was purely cosmetic or a known harmless flake.
-- `RERUN`: If the AI suspects a transient network failure or timeout.
-- `QUARANTINE`: If the test is completely broken and should be temporarily skipped in future runs to unblock the team.
-- `BLOCK`: If the AI determines a critical user journey (e.g., the checkout process) is genuinely broken.
+### 📥 2. Installation
+1.  **Clone the Repository**:
+    ```bash
+    git clone https://github.com/mvsaran/Cypress-AI-DevOps-Orchestrator.git
+    cd Cypress-AI-DevOps-Orchestrator
+    ```
+2.  **Install Global Dependencies**:
+    We recommend installing Cypress globally and then local dependencies to ensure compatibility:
+    ```bash
+    npm install --legacy-peer-deps
+    npm install cypress --save --legacy-peer-deps
+    ```
+
+### 🔐 3. Configuration
+Create a `.env` file in the root directory and add your AI provider details.
+
+**Option A: Using OpenAI (Recommended)**
+```env
+AI_PROVIDER=openai
+OPENAI_API_KEY=sk-proj-your-openai-key-here
+AI_MODEL=gpt-4o
+```
+
+**Option B: Using Google Gemini**
+```env
+AI_PROVIDER=gemini
+GEMINI_API_KEY=your-gemini-api-key-here
+```
+
+**Option C: Rule-Based (No AI)**
+```env
+AI_PROVIDER=rule_based
+```
 
 ---
 
-## 🚀 How AI Helps Your DevOps Team
+## 🚀 Running the Orchestrator
 
-By integrating OpenAI into the immediate aftermath of a Cypress run, development teams experience massive productivity gains:
+### ⚡ 1. The Full Pipeline (Automated)
+The easiest way to see the system in action is to run the integrated pipeline. This command starts the demo app, executes the Cypress tests, and triggers the AI analysis:
+```bash
+npm run pipeline
+```
 
-- **Zero-Touch Triage:** Developers don't need to manually read logs for every red build. The AI immediately replies with a clear explanation of *why* it broke.
-- **Automated PR Comments:** The orchestrator outputs formatting ready to be posted directly to GitHub/GitLab PRs via comment summaries, so the developer sees the AI's root cause analysis natively in their version control platform.
-- **Smart CI Gates:** Instead of strictly returning `exit 1` on any failure, the pipeline can be configured to intelligently allow merges for minor test breaks while strictly blocking outages.
-- **Reduced Flake Frustration:** By identifying and categorizing transient flakes automatically, team morale improves and trust in the test suite is restored.
+### 📊 2. Visual AI Dashboard
+To see a modern, interactive visualization of the AI's "thought process" and final orchestration decisions:
+1.  Start the dashboard:
+    ```bash
+    npm run dashboard
+    ```
+2.  Open your browser to: [http://localhost:4000/dashboard.html](http://localhost:4000/dashboard.html)
 
----
-
-## 🛠️ Quick Start
-
-To see the pipeline in action natively on your machine:
-
-1. **Install Dependencies**
-   ```bash
-   npm install --legacy-peer-deps
-   npm install cypress --save --legacy-peer-deps
-   ```
-
-2. **Configure OpenAI**
-   Create a `.env` file in the root directory:
-   ```env
-   AI_PROVIDER=openai
-   OPENAI_API_KEY=sk-proj-your-api-key-here
-   AI_MODEL=gpt-4o
-   ```
-
-3. **Run the AI Pipeline**
-   ```bash
-   npm run pipeline
-   ```
-
-4. **View the Visual Dashboard**
-   ```bash
-   npm run dashboard
-   ```
-   *Open: [http://localhost:4000/dashboard.html](http://localhost:4000/dashboard.html)*
+### 🛠️ 3. Using the CLI (For Custom Reports)
+You can process any Mochawesome JSON report directly through the orchestrator's CLI:
+```bash
+npx cy-orchestrator --input path/to/your/report.json --pretty
+```
+*(Try it with our demo file: `npm run analyze:demo`)*
 
 ---
 
-## 📖 Key Commands
+## 📖 Key Commands Reference
 
 | Command | Description |
 | :--- | :--- |
-| `npm run pipeline` | **Main Entry Point**: Starts App → Runs Cypress → Runs AI → Final Decision. |
-| `npm run dashboard` | Starts the Demo App and serves the **Visual AI Insights Dashboard**. |
-| `npm run app` | Starts only the Demo E-Commerce App on port 4000. |
-| `npm run cypress:run` | Executes Cypress tests in headless mode (Standard Cypress output). |
+| `npm run pipeline` | **Primary Workflow**: Spins up the app, runs tests, and executes AI triage. |
+| `npm run dashboard` | Starts the app and serves the **Visual AI Insights Dashboard**. |
+| `npm run app` | Starts *only* the Demo E-Commerce App on port 4000. |
+| `npm run cypress:run`| Executes Cypress tests in headless mode (Standard output). |
+| `npm run analyze` | Processes a test failure JSON via the AI engine. |
 
+---
+
+## 📁 Project Overview & Structure
+
+*   **`/app`**: The target application (Node/Express/React-like).
+*   **`/cypress`**: The E2E test suite and Mochawesome report storage.
+*   **`/scripts`**: CI/CD orchestration scripts (the "DevOps" layer).
+*   **`/src`**: The core AI Multi-Agent system logic.
 
 ---
 
