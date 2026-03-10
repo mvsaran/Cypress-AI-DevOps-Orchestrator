@@ -344,6 +344,20 @@ npx cy-orchestrator --input path/to/your/report.json --pretty
 
 ---
 
+## 🏗️ How to Use in New Projects
+
+The **Cypress AI DevOps Orchestrator** is designed to be easily portable to any existing Cypress project. To integrate it into your own CI/CD pipeline:
+
+1.  **Copy Core Logic**: Copy the `/src` and `/scripts` folders into your target project.
+2.  **Install Dependencies**: Install the required Node.js packages:
+    ```bash
+    npm install cypress openai @google/generative-ai dotenv chalk ora --save-dev
+    ```
+3.  **Create a Pipeline Script**: Use the [Cypress Node.js API](https://docs.cypress.io/api/node-api/run) to run your tests and pass the results to the orchestrator.
+4.  **Set Up CI Logic**: Configure your CI (e.g., GitHub Actions) to act on the AI result (`ci_decision === 'BLOCK'`).
+
+---
+
 ## 📖 Key Commands Reference
 
 | Command | Description |
