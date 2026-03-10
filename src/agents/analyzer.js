@@ -42,6 +42,7 @@ Rules:
 - failure_type must be exactly one of: ProductBug, TestBug, Environment, DataIssue, Flaky, Unknown
 - owner must be exactly one of: dev, qa, devops
 - confidence_percent must be integer 0-100
+- IMPORTANT: Any error containing words like "CRITICAL", "BLOCKER", or "ECONNREFUSED" MUST be classified as a ProductBug with confidence >= 95.
 - Return ONLY valid JSON
 
 CYPRESS RUN INPUT:
@@ -86,6 +87,13 @@ function analyzeOnefailure(f, input) {
         owner = 'qa';
         confidence_percent = 85;
         evidence.push(`Test is in known_flaky_tests: [${knownFlaky.join(', ')}]`);
+    } else if (error.includes('critical') || error.includes('blocker') || error.includes('gateway timeout')) {
+        failure_type = 'ProductBug';
+        likely_root_cause = 'Critically labelled failure detected in test stack — likely a major regression or gateway failure.';
+        recommended_fix = 'Immediate investigation required. Check gateway logs and recent infrastructure changes.';
+        owner = 'dev';
+        confidence_percent = 95;
+        evidence.push(`Critical keyword detected in error stack: "${error.substring(0, 100)}"`);
     } else if (net.includes('failed') || net.includes('503') || net.includes('timeout') || net.includes('econnrefused')) {
         failure_type = 'Environment';
         likely_root_cause = 'Network request failed — API or backend service may be unavailable in CI environment.';

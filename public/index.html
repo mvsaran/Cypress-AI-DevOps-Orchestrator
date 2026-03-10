@@ -1,399 +1,1091 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Cypress AI DevOps Orchestrator</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --bg:#0a0d14;--surface:#111827;--surface2:#1a2233;--surface3:#222d42;
-  --border:#1e2d45;--border2:#2a3a5c;
-  --cyan:#00d4ff;--cyan-dim:#00a8cc;--cyan-glow:rgba(0,212,255,0.15);
-  --green:#10b981;--green-dim:#059669;--green-glow:rgba(16,185,129,0.15);
-  --yellow:#f59e0b;--yellow-glow:rgba(245,158,11,0.15);
-  --red:#ef4444;--red-glow:rgba(239,68,68,0.15);
-  --purple:#a855f7;--purple-glow:rgba(168,85,247,0.15);
-  --blue:#3b82f6;--blue-glow:rgba(59,130,246,0.15);
-  --text:#e2e8f0;--text-dim:#94a3b8;--text-muted:#4a5568;
-  --radius:12px;--radius-sm:8px;
-}
-html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cypress AI DevOps Orchestrator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
 
-/* ── BACKGROUND ── */
-body::before{content:'';position:fixed;inset:0;
-  background:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(0,212,255,0.08),transparent),
-             radial-gradient(ellipse 60% 40% at 80% 80%,rgba(168,85,247,0.06),transparent);
-  pointer-events:none;z-index:0}
+    :root {
+      --bg: #0a0d14;
+      --surface: #111827;
+      --surface2: #1a2233;
+      --surface3: #222d42;
+      --border: #1e2d45;
+      --border2: #2a3a5c;
+      --cyan: #00d4ff;
+      --cyan-dim: #00a8cc;
+      --cyan-glow: rgba(0, 212, 255, 0.15);
+      --green: #10b981;
+      --green-dim: #059669;
+      --green-glow: rgba(16, 185, 129, 0.15);
+      --yellow: #f59e0b;
+      --yellow-glow: rgba(245, 158, 11, 0.15);
+      --red: #ef4444;
+      --red-glow: rgba(239, 68, 68, 0.15);
+      --purple: #a855f7;
+      --purple-glow: rgba(168, 85, 247, 0.15);
+      --blue: #3b82f6;
+      --blue-glow: rgba(59, 130, 246, 0.15);
+      --text: #e2e8f0;
+      --text-dim: #94a3b8;
+      --text-muted: #4a5568;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
 
-/* ── HEADER ── */
-header{position:sticky;top:0;z-index:100;background:rgba(10,13,20,0.85);backdrop-filter:blur(20px);
-  border-bottom:1px solid var(--border);padding:0 2rem}
-.header-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:1rem;height:64px}
-.logo{display:flex;align-items:center;gap:.75rem;font-weight:800;font-size:1.1rem;color:var(--cyan)}
-.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--cyan),var(--purple));
-  border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
-.header-sub{color:var(--text-dim);font-size:.8rem;margin-left:.25rem}
-.header-badges{display:flex;gap:.5rem;margin-left:auto}
-.badge{padding:.3rem .75rem;border-radius:20px;font-size:.72rem;font-weight:600;border:1px solid}
+    html {
+      scroll-behavior: smooth
+    }
 
-/* ── MAIN LAYOUT ── */
-.container{max-width:1400px;margin:0 auto;padding:2rem;position:relative;z-index:1}
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden
+    }
 
-/* ── HERO ── */
-.hero{text-align:center;padding:3rem 1rem 2rem;margin-bottom:2rem}
-.hero h1{font-size:2.8rem;font-weight:800;line-height:1.2;margin-bottom:1rem;
-  background:linear-gradient(135deg,var(--cyan) 0%,var(--purple) 50%,var(--text) 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.hero p{color:var(--text-dim);font-size:1.1rem;max-width:600px;margin:0 auto 2rem}
-.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+    /* ── BACKGROUND ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0, 212, 255, 0.08), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(168, 85, 247, 0.06), transparent);
+      pointer-events: none;
+      z-index: 0
+    }
 
-/* ── BUTTONS ── */
-.btn{padding:.75rem 1.75rem;border-radius:var(--radius-sm);border:none;cursor:pointer;
-  font-family:'Inter',sans-serif;font-size:.9rem;font-weight:600;transition:all .2s;
-  display:inline-flex;align-items:center;gap:.5rem}
-.btn-primary{background:linear-gradient(135deg,var(--cyan),var(--cyan-dim));color:#000}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,212,255,0.3)}
-.btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border2)}
-.btn-secondary:hover{background:var(--surface3);border-color:var(--cyan)}
-.btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+    /* ── HEADER ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 13, 20, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem
+    }
 
-/* ── AGENT PIPELINE ── */
-.pipeline{display:flex;align-items:center;gap:0;margin-bottom:2.5rem;background:var(--surface);
-  border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
-.pipeline-step{flex:1;padding:1.25rem 1rem;text-align:center;position:relative;transition:all .3s}
-.pipeline-step.active{background:rgba(0,212,255,0.08);border-bottom:2px solid var(--cyan)}
-.pipeline-step.done{background:rgba(16,185,129,0.06);border-bottom:2px solid var(--green)}
-.pipeline-step.error{background:rgba(239,68,68,0.06);border-bottom:2px solid var(--red)}
-.pipeline-arrow{color:var(--text-muted);font-size:1.2rem;padding:0 .5rem}
-.step-icon{font-size:1.8rem;margin-bottom:.4rem}
-.step-label{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim)}
-.step-status{font-size:.7rem;color:var(--text-muted);margin-top:.2rem}
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      height: 64px
+    }
 
-/* ── CARDS ── */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-bottom:2rem}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;
-  transition:border-color .2s,transform .2s}
-.card:hover{border-color:var(--border2);transform:translateY(-2px)}
-.card-value{font-size:2.2rem;font-weight:800;margin-bottom:.25rem}
-.card-label{font-size:.8rem;color:var(--text-dim);font-weight:500}
-.card.green{border-left:3px solid var(--green)}
-.card.red{border-left:3px solid var(--red)}
-.card.yellow{border-left:3px solid var(--yellow)}
-.card.cyan{border-left:3px solid var(--cyan)}
-.card.purple{border-left:3px solid var(--purple)}
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--cyan)
+    }
 
-/* ── DECISION BANNER ── */
-.decision-banner{border-radius:var(--radius);padding:1.75rem 2rem;margin-bottom:2rem;
-  display:flex;align-items:center;gap:1.5rem;border:2px solid;animation:fadeIn .5s ease}
-.decision-banner.PASS{background:var(--green-glow);border-color:var(--green)}
-.decision-banner.RERUN{background:var(--yellow-glow);border-color:var(--yellow)}
-.decision-banner.QUARANTINE{background:var(--purple-glow);border-color:var(--purple)}
-.decision-banner.BLOCK{background:var(--red-glow);border-color:var(--red)}
-.decision-icon{font-size:3rem;line-height:1}
-.decision-title{font-size:1.8rem;font-weight:800}
-.decision-risk{font-size:.85rem;font-weight:600;opacity:.8}
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem
+    }
 
-/* ── SECTION ── */
-.section{margin-bottom:2rem}
-.section-header{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
-.section-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem}
-.section-title{font-size:1.1rem;font-weight:700}
-.section-count{background:var(--surface3);color:var(--text-dim);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;font-weight:600}
+    .header-sub {
+      color: var(--text-dim);
+      font-size: .8rem;
+      margin-left: .25rem
+    }
 
-/* ── FAILURE CARDS ── */
-.failure-grid{display:grid;gap:1rem}
-.failure-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
-.failure-card-header{padding:1rem 1.25rem;display:flex;align-items:center;gap:.75rem;border-bottom:1px solid var(--border)}
-.failure-type-badge{padding:.25rem .75rem;border-radius:20px;font-size:.7rem;font-weight:700;border:1px solid}
-.tb-ProductBug{background:rgba(239,68,68,.15);color:#ff6b6b;border-color:rgba(239,68,68,.4)}
-.tb-TestBug{background:rgba(245,158,11,.15);color:#fbbf24;border-color:rgba(245,158,11,.4)}
-.tb-Environment{background:rgba(168,85,247,.15);color:#c084fc;border-color:rgba(168,85,247,.4)}
-.tb-Flaky{background:rgba(0,212,255,.15);color:#22d3ee;border-color:rgba(0,212,255,.4)}
-.tb-DataIssue{background:rgba(59,130,246,.15);color:#60a5fa;border-color:rgba(59,130,246,.4)}
-.tb-Unknown{background:rgba(148,163,184,.15);color:#94a3b8;border-color:rgba(148,163,184,.4)}
-.failure-test-name{font-weight:600;font-size:.95rem;flex:1}
-.owner-tag{font-size:.72rem;color:var(--text-muted);border:1px solid var(--border);
-  padding:.2rem .5rem;border-radius:6px;white-space:nowrap}
-.failure-card-body{padding:1.25rem}
-.root-cause{color:var(--text-dim);font-size:.88rem;line-height:1.6;margin-bottom:1rem;
-  border-left:3px solid var(--border2);padding-left:.75rem}
-.confidence-row{display:flex;align-items:center;gap.75rem;margin-bottom:1rem}
-.confidence-label{font-size:.75rem;color:var(--text-muted);width:90px;flex-shrink:0}
-.confidence-bar{flex:1;height:6px;background:var(--surface3);border-radius:3px;overflow:hidden}
-.confidence-fill{height:100%;border-radius:3px;transition:width 1s ease}
-.confidence-pct{font-size:.78rem;font-weight:600;color:var(--text-dim);width:35px;text-align:right}
-.fix-box{background:var(--surface2);border-radius:var(--radius-sm);padding:.75rem 1rem;
-  font-size:.83rem;color:var(--cyan);border:1px solid rgba(0,212,255,.15)}
-.evidence-list{margin-top:.75rem;display:flex;flex-direction:column;gap:.35rem}
-.evidence-item{font-size:.78rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace;
-  background:var(--surface2);padding:.4rem .7rem;border-radius:6px}
+    .header-badges {
+      display: flex;
+      gap: .5rem;
+      margin-left: auto
+    }
 
-/* ── ACTIONS LIST ── */
-.actions-list{display:flex;flex-direction:column;gap:.75rem}
-.action-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);
-  padding:1rem 1.25rem;display:flex;align-items:flex-start;gap:1rem}
-.action-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;
-  font-size:1rem;flex-shrink:0;background:var(--surface2)}
-.action-type{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan);margin-bottom:.2rem}
-.action-detail{font-size:.85rem;color:var(--text-dim)}
+    .badge {
+      padding: .3rem .75rem;
+      border-radius: 20px;
+      font-size: .72rem;
+      font-weight: 600;
+      border: 1px solid
+    }
 
-/* ── PR COMMENT ── */
-.pr-comment{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
-.pr-comment-header{background:var(--surface2);padding:.85rem 1.25rem;display:flex;align-items:center;gap:.5rem;
-  border-bottom:1px solid var(--border);font-size:.85rem;font-weight:600}
-.pr-comment-body{padding:1.25rem}
-.pr-summary{font-size:.95rem;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
-.pr-bullets{list-style:none;display:flex;flex-direction:column;gap:.5rem;margin-bottom:1rem}
-.pr-bullets li{font-size:.85rem;color:var(--text-dim);padding:.4rem .6rem;background:var(--surface2);border-radius:6px}
-.pr-next-steps{display:flex;flex-direction:column;gap:.35rem}
-.pr-next-step{font-size:.82rem;color:var(--text-muted);display:flex;gap:.5rem}
+    /* ── MAIN LAYOUT ── */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem;
+      position: relative;
+      z-index: 1
+    }
 
-/* ── MISSING INPUTS & CHECKS ── */
-.tag-list{display:flex;flex-wrap:wrap;gap:.5rem}
-.tag{padding:.35rem .75rem;border-radius:20px;font-size:.75rem;font-weight:500;border:1px solid}
-.tag.warn{background:var(--yellow-glow);color:var(--yellow);border-color:rgba(245,158,11,.3)}
-.tag.info{background:var(--blue-glow);color:var(--blue);border-color:rgba(59,130,246,.3)}
-.tag.ok{background:var(--green-glow);color:var(--green);border-color:rgba(16,185,129,.3)}
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+      margin-bottom: 2rem
+    }
 
-/* ── TEST SELECTION ── */
-.spec-grid{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
-.spec-tag{font-family:'JetBrains Mono',monospace;font-size:.73rem;padding:.35rem .65rem;
-  background:var(--surface2);border:1px solid var(--cyan-dim);color:var(--cyan);
-  border-radius:6px;transition:background .2s}
-.spec-tag:hover{background:rgba(0,212,255,.1)}
-.strategy-badge{display:inline-block;padding:.35rem .85rem;border-radius:20px;font-size:.78rem;font-weight:700;
-  background:var(--cyan-glow);color:var(--cyan);border:1px solid rgba(0,212,255,.3);margin-bottom:.75rem}
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--cyan) 0%, var(--purple) 50%, var(--text) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text
+    }
 
-/* ── PATTERNS ── */
-.pattern-list{display:flex;flex-direction:column;gap:.6rem}
-.pattern-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);
-  padding:.85rem 1rem;font-size:.85rem;color:var(--text-dim);display:flex;gap:.6rem;align-items:flex-start}
+    .hero p {
+      color: var(--text-dim);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 2rem
+    }
 
-/* ── JSON VIEWER ── */
-.json-viewer{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);
-  padding:1.25rem;font-family:'JetBrains Mono',monospace;font-size:.75rem;
-  color:#a8d8ff;overflow:auto;max-height:400px;line-height:1.6;white-space:pre-wrap}
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap
+    }
 
-/* ── SPINNER ── */
-.spinner-wrap{text-align:center;padding:4rem 2rem}
-.spinner{width:48px;height:48px;border:3px solid var(--surface3);border-top-color:var(--cyan);
-  border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 1rem}
-.spinner-text{color:var(--text-dim);font-size:.95rem}
+    /* ── BUTTONS ── */
+    .btn {
+      padding: .75rem 1.75rem;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: .9rem;
+      font-weight: 600;
+      transition: all .2s;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem
+    }
 
-/* ── TABS ── */
-.tabs{display:flex;gap:.25rem;margin-bottom:1.5rem;background:var(--surface);
-  border:1px solid var(--border);border-radius:var(--radius);padding:.35rem}
-.tab{padding:.6rem 1.25rem;border-radius:var(--radius-sm);font-size:.85rem;font-weight:600;
-  cursor:pointer;border:none;background:transparent;color:var(--text-dim);transition:all .2s}
-.tab.active{background:var(--surface3);color:var(--text)}
-.tab-panel{display:none}
-.tab-panel.active{display:block}
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--cyan-dim));
+      color: #000
+    }
 
-/* ── META INFO ── */
-.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.75rem;margin-bottom:2rem}
-.meta-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem}
-.meta-key{font-size:.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.35rem}
-.meta-val{font-size:.88rem;font-weight:600;word-break:break-all}
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 212, 255, 0.3)
+    }
 
-/* ── EMPTY STATE ── */
-.empty-state{text-align:center;padding:5rem 2rem;color:var(--text-muted)}
-.empty-icon{font-size:4rem;margin-bottom:1rem;opacity:.5}
+    .btn-secondary {
+      background: var(--surface2);
+      color: var(--text);
+      border: 1px solid var(--border2)
+    }
 
-/* ── ANIMATIONS ── */
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.fade-in{animation:fadeIn .4s ease forwards}
+    .btn-secondary:hover {
+      background: var(--surface3);
+      border-color: var(--cyan)
+    }
 
-/* ── RESPONSIVE ── */
-@media(max-width:768px){
-  .hero h1{font-size:2rem}
-  .pipeline{flex-direction:column}
-  .pipeline-arrow{transform:rotate(90deg)}
-  .cards{grid-template-columns:1fr 1fr}
-}
-</style>
+    .btn:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+      transform: none !important
+    }
+
+    /* ── AGENT PIPELINE ── */
+    .pipeline {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-bottom: 2.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden
+    }
+
+    .pipeline-step {
+      flex: 1;
+      padding: 1.25rem 1rem;
+      text-align: center;
+      position: relative;
+      transition: all .3s
+    }
+
+    .pipeline-step.active {
+      background: rgba(0, 212, 255, 0.08);
+      border-bottom: 2px solid var(--cyan)
+    }
+
+    .pipeline-step.done {
+      background: rgba(16, 185, 129, 0.06);
+      border-bottom: 2px solid var(--green)
+    }
+
+    .pipeline-step.error {
+      background: rgba(239, 68, 68, 0.06);
+      border-bottom: 2px solid var(--red)
+    }
+
+    .pipeline-arrow {
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      padding: 0 .5rem
+    }
+
+    .step-icon {
+      font-size: 1.8rem;
+      margin-bottom: .4rem
+    }
+
+    .step-label {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--text-dim)
+    }
+
+    .step-status {
+      font-size: .7rem;
+      color: var(--text-muted);
+      margin-top: .2rem
+    }
+
+    /* ── CARDS ── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: border-color .2s, transform .2s
+    }
+
+    .card:hover {
+      border-color: var(--border2);
+      transform: translateY(-2px)
+    }
+
+    .card-value {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: .25rem
+    }
+
+    .card-label {
+      font-size: .8rem;
+      color: var(--text-dim);
+      font-weight: 500
+    }
+
+    .card.green {
+      border-left: 3px solid var(--green)
+    }
+
+    .card.red {
+      border-left: 3px solid var(--red)
+    }
+
+    .card.yellow {
+      border-left: 3px solid var(--yellow)
+    }
+
+    .card.cyan {
+      border-left: 3px solid var(--cyan)
+    }
+
+    .card.purple {
+      border-left: 3px solid var(--purple)
+    }
+
+    /* ── DECISION BANNER ── */
+    .decision-banner {
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      border: 2px solid;
+      animation: fadeIn .5s ease
+    }
+
+    .decision-banner.PASS {
+      background: var(--green-glow);
+      border-color: var(--green)
+    }
+
+    .decision-banner.RERUN {
+      background: var(--yellow-glow);
+      border-color: var(--yellow)
+    }
+
+    .decision-banner.QUARANTINE {
+      background: var(--purple-glow);
+      border-color: var(--purple)
+    }
+
+    .decision-banner.BLOCK {
+      background: var(--red-glow);
+      border-color: var(--red)
+    }
+
+    .decision-icon {
+      font-size: 3rem;
+      line-height: 1
+    }
+
+    .decision-title {
+      font-size: 1.8rem;
+      font-weight: 800
+    }
+
+    .decision-risk {
+      font-size: .85rem;
+      font-weight: 600;
+      opacity: .8
+    }
+
+    /* ── SECTION ── */
+    .section {
+      margin-bottom: 2rem
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-bottom: 1rem
+    }
+
+    .section-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700
+    }
+
+    .section-count {
+      background: var(--surface3);
+      color: var(--text-dim);
+      padding: .15rem .6rem;
+      border-radius: 20px;
+      font-size: .75rem;
+      font-weight: 600
+    }
+
+    /* ── FAILURE CARDS ── */
+    .failure-grid {
+      display: grid;
+      gap: 1rem
+    }
+
+    .failure-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden
+    }
+
+    .failure-card-header {
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .failure-type-badge {
+      padding: .25rem .75rem;
+      border-radius: 20px;
+      font-size: .7rem;
+      font-weight: 700;
+      border: 1px solid
+    }
+
+    .tb-ProductBug {
+      background: rgba(239, 68, 68, .15);
+      color: #ff6b6b;
+      border-color: rgba(239, 68, 68, .4)
+    }
+
+    .tb-TestBug {
+      background: rgba(245, 158, 11, .15);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, .4)
+    }
+
+    .tb-Environment {
+      background: rgba(168, 85, 247, .15);
+      color: #c084fc;
+      border-color: rgba(168, 85, 247, .4)
+    }
+
+    .tb-Flaky {
+      background: rgba(0, 212, 255, .15);
+      color: #22d3ee;
+      border-color: rgba(0, 212, 255, .4)
+    }
+
+    .tb-DataIssue {
+      background: rgba(59, 130, 246, .15);
+      color: #60a5fa;
+      border-color: rgba(59, 130, 246, .4)
+    }
+
+    .tb-Unknown {
+      background: rgba(148, 163, 184, .15);
+      color: #94a3b8;
+      border-color: rgba(148, 163, 184, .4)
+    }
+
+    .failure-test-name {
+      font-weight: 600;
+      font-size: .95rem;
+      flex: 1
+    }
+
+    .owner-tag {
+      font-size: .72rem;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: .2rem .5rem;
+      border-radius: 6px;
+      white-space: nowrap
+    }
+
+    .failure-card-body {
+      padding: 1.25rem
+    }
+
+    .root-cause {
+      color: var(--text-dim);
+      font-size: .88rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      border-left: 3px solid var(--border2);
+      padding-left: .75rem
+    }
+
+    .confidence-row {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-bottom: 1rem
+    }
+
+    .confidence-label {
+      font-size: .75rem;
+      color: var(--text-muted);
+      width: 90px;
+      flex-shrink: 0
+    }
+
+    .confidence-bar {
+      flex: 1;
+      height: 6px;
+      background: var(--surface3);
+      border-radius: 3px;
+      overflow: hidden
+    }
+
+    .confidence-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 1s ease
+    }
+
+    .confidence-pct {
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--text-dim);
+      width: 35px;
+      text-align: right
+    }
+
+    .fix-box {
+      background: var(--surface2);
+      border-radius: var(--radius-sm);
+      padding: .75rem 1rem;
+      font-size: .83rem;
+      color: var(--cyan);
+      border: 1px solid rgba(0, 212, 255, .15)
+    }
+
+    .evidence-list {
+      margin-top: .75rem;
+      display: flex;
+      flex-direction: column;
+      gap: .35rem
+    }
+
+    .evidence-item {
+      font-size: .78rem;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--surface2);
+      padding: .4rem .7rem;
+      border-radius: 6px
+    }
+
+    /* ── ACTIONS LIST ── */
+    .actions-list {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem
+    }
+
+    .action-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem
+    }
+
+    .action-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      background: var(--surface2)
+    }
+
+    .action-type {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: .2rem
+    }
+
+    .action-detail {
+      font-size: .85rem;
+      color: var(--text-dim)
+    }
+
+    /* ── PR COMMENT ── */
+    .pr-comment {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden
+    }
+
+    .pr-comment-header {
+      background: var(--surface2);
+      padding: .85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      border-bottom: 1px solid var(--border);
+      font-size: .85rem;
+      font-weight: 600
+    }
+
+    .pr-comment-body {
+      padding: 1.25rem
+    }
+
+    .pr-summary {
+      font-size: .95rem;
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .pr-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      margin-bottom: 1rem
+    }
+
+    .pr-bullets li {
+      font-size: .85rem;
+      color: var(--text-dim);
+      padding: .4rem .6rem;
+      background: var(--surface2);
+      border-radius: 6px
+    }
+
+    .pr-next-steps {
+      display: flex;
+      flex-direction: column;
+      gap: .35rem
+    }
+
+    .pr-next-step {
+      font-size: .82rem;
+      color: var(--text-muted);
+      display: flex;
+      gap: .5rem
+    }
+
+    /* ── MISSING INPUTS & CHECKS ── */
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem
+    }
+
+    .tag {
+      padding: .35rem .75rem;
+      border-radius: 20px;
+      font-size: .75rem;
+      font-weight: 500;
+      border: 1px solid
+    }
+
+    .tag.warn {
+      background: var(--yellow-glow);
+      color: var(--yellow);
+      border-color: rgba(245, 158, 11, .3)
+    }
+
+    .tag.info {
+      background: var(--blue-glow);
+      color: var(--blue);
+      border-color: rgba(59, 130, 246, .3)
+    }
+
+    .tag.ok {
+      background: var(--green-glow);
+      color: var(--green);
+      border-color: rgba(16, 185, 129, .3)
+    }
+
+    /* ── TEST SELECTION ── */
+    .spec-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-top: .75rem
+    }
+
+    .spec-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .73rem;
+      padding: .35rem .65rem;
+      background: var(--surface2);
+      border: 1px solid var(--cyan-dim);
+      color: var(--cyan);
+      border-radius: 6px;
+      transition: background .2s
+    }
+
+    .spec-tag:hover {
+      background: rgba(0, 212, 255, .1)
+    }
+
+    .strategy-badge {
+      display: inline-block;
+      padding: .35rem .85rem;
+      border-radius: 20px;
+      font-size: .78rem;
+      font-weight: 700;
+      background: var(--cyan-glow);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 212, 255, .3);
+      margin-bottom: .75rem
+    }
+
+    /* ── PATTERNS ── */
+    .pattern-list {
+      display: flex;
+      flex-direction: column;
+      gap: .6rem
+    }
+
+    .pattern-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: .85rem 1rem;
+      font-size: .85rem;
+      color: var(--text-dim);
+      display: flex;
+      gap: .6rem;
+      align-items: flex-start
+    }
+
+    /* ── JSON VIEWER ── */
+    .json-viewer {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .75rem;
+      color: #a8d8ff;
+      overflow: auto;
+      max-height: 400px;
+      line-height: 1.6;
+      white-space: pre-wrap
+    }
+
+    /* ── SPINNER ── */
+    .spinner-wrap {
+      text-align: center;
+      padding: 4rem 2rem
+    }
+
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 3px solid var(--surface3);
+      border-top-color: var(--cyan);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 1rem
+    }
+
+    .spinner-text {
+      color: var(--text-dim);
+      font-size: .95rem
+    }
+
+    /* ── TABS ── */
+    .tabs {
+      display: flex;
+      gap: .25rem;
+      margin-bottom: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: .35rem
+    }
+
+    .tab {
+      padding: .6rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      transition: all .2s
+    }
+
+    .tab.active {
+      background: var(--surface3);
+      color: var(--text)
+    }
+
+    .tab-panel {
+      display: none
+    }
+
+    .tab-panel.active {
+      display: block
+    }
+
+    /* ── META INFO ── */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: .75rem;
+      margin-bottom: 2rem
+    }
+
+    .meta-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem
+    }
+
+    .meta-key {
+      font-size: .7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: .35rem
+    }
+
+    .meta-val {
+      font-size: .88rem;
+      font-weight: 600;
+      word-break: break-all
+    }
+
+    /* ── EMPTY STATE ── */
+    .empty-state {
+      text-align: center;
+      padding: 5rem 2rem;
+      color: var(--text-muted)
+    }
+
+    .empty-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      opacity: .5
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .fade-in {
+      animation: fadeIn .4s ease forwards
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:768px) {
+      .hero h1 {
+        font-size: 2rem
+      }
+
+      .pipeline {
+        flex-direction: column
+      }
+
+      .pipeline-arrow {
+        transform: rotate(90deg)
+      }
+
+      .cards {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+  </style>
 </head>
+
 <body>
-<header>
-  <div class="header-inner">
-    <div class="logo">
-      <div class="logo-icon">🤖</div>
-      <div>
-        <div>Cypress AI DevOps</div>
-        <div class="header-sub">Multi-Agent Orchestrator</div>
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">🤖</div>
+        <div>
+          <div>Cypress AI DevOps</div>
+          <div class="header-sub">Multi-Agent Orchestrator</div>
+        </div>
+      </div>
+      <div class="header-badges" id="header-badges"></div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- HERO -->
+    <div class="hero">
+      <h1>Cypress AI DevOps Orchestrator</h1>
+      <p>Three AI agents — Planner, Analyzer, Decision — working in sequence to analyze Cypress failures and make smart
+        CI/CD decisions.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="btn-demo" onclick="runDemo()">🚀 Run Demo Analysis</button>
+        <button class="btn btn-secondary" onclick="showInputEditor()">📝 Custom Input</button>
       </div>
     </div>
-    <div class="header-badges" id="header-badges"></div>
-  </div>
-</header>
 
-<div class="container">
-  <!-- HERO -->
-  <div class="hero">
-    <h1>Cypress AI DevOps Orchestrator</h1>
-    <p>Three AI agents — Planner, Analyzer, Decision — working in sequence to analyze Cypress failures and make smart CI/CD decisions.</p>
-    <div class="hero-actions">
-      <button class="btn btn-primary" id="btn-demo" onclick="runDemo()">🚀 Run Demo Analysis</button>
-      <button class="btn btn-secondary" onclick="showInputEditor()">📝 Custom Input</button>
-    </div>
-  </div>
-
-  <!-- PIPELINE VISUALIZATION -->
-  <div class="pipeline" id="pipeline">
-    <div class="pipeline-step" id="step-planner">
-      <div class="step-icon">🧭</div>
-      <div class="step-label">Planner</div>
-      <div class="step-status" id="planner-status">Idle</div>
-    </div>
-    <div class="pipeline-arrow">→</div>
-    <div class="pipeline-step" id="step-analyzer">
-      <div class="step-icon">🔍</div>
-      <div class="step-label">Analyzer</div>
-      <div class="step-status" id="analyzer-status">Idle</div>
-    </div>
-    <div class="pipeline-arrow">→</div>
-    <div class="pipeline-step" id="step-decision">
-      <div class="step-icon">⚡</div>
-      <div class="step-label">Decision Agent</div>
-      <div class="step-status" id="decision-status">Idle</div>
-    </div>
-  </div>
-
-  <!-- RESULTS -->
-  <div id="results" style="display:none"></div>
-
-  <!-- INPUT EDITOR -->
-  <div id="input-editor" style="display:none">
-    <div class="section">
-      <div class="section-header">
-        <div class="section-icon" style="background:rgba(0,212,255,.1)">📝</div>
-        <div class="section-title">Custom Input JSON</div>
+    <!-- PIPELINE VISUALIZATION -->
+    <div class="pipeline" id="pipeline">
+      <div class="pipeline-step" id="step-planner">
+        <div class="step-icon">🧭</div>
+        <div class="step-label">Planner</div>
+        <div class="step-status" id="planner-status">Idle</div>
       </div>
-      <textarea id="custom-input" style="width:100%;height:400px;background:var(--surface2);
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step" id="step-analyzer">
+        <div class="step-icon">🔍</div>
+        <div class="step-label">Analyzer</div>
+        <div class="step-status" id="analyzer-status">Idle</div>
+      </div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step" id="step-decision">
+        <div class="step-icon">⚡</div>
+        <div class="step-label">Decision Agent</div>
+        <div class="step-status" id="decision-status">Idle</div>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div id="results" style="display:none"></div>
+
+    <!-- INPUT EDITOR -->
+    <div id="input-editor" style="display:none">
+      <div class="section">
+        <div class="section-header">
+          <div class="section-icon" style="background:rgba(0,212,255,.1)">📝</div>
+          <div class="section-title">Custom Input JSON</div>
+        </div>
+        <textarea id="custom-input" style="width:100%;height:400px;background:var(--surface2);
         border:1px solid var(--border2);border-radius:var(--radius);padding:1rem;
         color:var(--text);font-family:'JetBrains Mono',monospace;font-size:.8rem;resize:vertical"></textarea>
-      <div style="display:flex;gap:.75rem;margin-top:.75rem">
-        <button class="btn btn-primary" onclick="runCustom()">▶ Run Analysis</button>
-        <button class="btn btn-secondary" onclick="loadDemoIntoEditor()">📂 Load Demo</button>
-        <button class="btn btn-secondary" onclick="hideInputEditor()">✕ Cancel</button>
+        <div style="display:flex;gap:.75rem;margin-top:.75rem">
+          <button class="btn btn-primary" onclick="runCustom()">▶ Run Analysis</button>
+          <button class="btn btn-secondary" onclick="loadDemoIntoEditor()">📂 Load Demo</button>
+          <button class="btn btn-secondary" onclick="hideInputEditor()">✕ Cancel</button>
+        </div>
       </div>
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div id="empty-state" class="empty-state">
+      <div class="empty-icon">🤖</div>
+      <p>Click <strong>Run Demo Analysis</strong> to see the orchestrator in action</p>
+      <p style="margin-top:.5rem;font-size:.85rem">4 realistic Cypress failures · 3 AI agents · Full CI/CD decision</p>
     </div>
   </div>
 
-  <!-- EMPTY STATE -->
-  <div id="empty-state" class="empty-state">
-    <div class="empty-icon">🤖</div>
-    <p>Click <strong>Run Demo Analysis</strong> to see the orchestrator in action</p>
-    <p style="margin-top:.5rem;font-size:.85rem">4 realistic Cypress failures · 3 AI agents · Full CI/CD decision</p>
-  </div>
-</div>
+  <script>
+    const actionIcons = {
+      rerun_failed: '🔄', run_smoke: '💨', run_impacted: '🎯',
+      open_bug: '🐛', quarantine_test: '🚧', notify_team: '📢', collect_artifacts: '📦'
+    };
 
-<script>
-const actionIcons = {
-  rerun_failed:'🔄', run_smoke:'💨', run_impacted:'🎯',
-  open_bug:'🐛', quarantine_test:'🚧', notify_team:'📢', collect_artifacts:'📦'
-};
+    function setStep(id, state, text) {
+      const el = document.getElementById(id);
+      el.className = 'pipeline-step ' + state;
+      document.getElementById(id.replace('step-', '') + '-status').textContent = text;
+    }
 
-function setStep(id,state,text){
-  const el=document.getElementById(id);
-  el.className='pipeline-step '+state;
-  document.getElementById(id.replace('step-','')+ '-status').textContent=text;
-}
+    async function runDemo() {
+      clearResults();
+      document.getElementById('input-editor').style.display = 'none';
+      document.getElementById('empty-state').style.display = 'none';
+      document.getElementById('results').style.display = 'block';
+      showSpinner('Running demo analysis…');
+      setStep('step-planner', 'active', 'Running…');
+      setTimeout(() => { setStep('step-planner', 'done', '✓ Done'); setStep('step-analyzer', 'active', 'Running…') }, 900);
+      setTimeout(() => { setStep('step-analyzer', 'done', '✓ Done'); setStep('step-decision', 'active', 'Running…') }, 1800);
+      try {
+        const r = await fetch('/api/demo');
+        const data = await r.json();
+        if (data.error) throw new Error(data.error);
+        setStep('step-decision', 'done', '✓ Done');
+        updateHeaderBadges(data);
+        renderResults(data);
+      } catch (e) {
+        setStep('step-decision', 'error', '✗ Error');
+        showError(e.message);
+      }
+    }
 
-async function runDemo(){
-  clearResults();
-  document.getElementById('input-editor').style.display='none';
-  document.getElementById('empty-state').style.display='none';
-  document.getElementById('results').style.display='block';
-  showSpinner('Running demo analysis…');
-  setStep('step-planner','active','Running…');
-  setTimeout(()=>{setStep('step-planner','done','✓ Done');setStep('step-analyzer','active','Running…')},900);
-  setTimeout(()=>{setStep('step-analyzer','done','✓ Done');setStep('step-decision','active','Running…')},1800);
-  try{
-    const r=await fetch('/api/demo');
-    const data=await r.json();
-    if(data.error)throw new Error(data.error);
-    setStep('step-decision','done','✓ Done');
-    updateHeaderBadges(data);
-    renderResults(data);
-  }catch(e){
-    setStep('step-decision','error','✗ Error');
-    showError(e.message);
-  }
-}
+    async function runCustom() {
+      let input;
+      try { input = JSON.parse(document.getElementById('custom-input').value) }
+      catch (e) { alert('Invalid JSON: ' + e.message); return }
+      document.getElementById('input-editor').style.display = 'none';
+      document.getElementById('empty-state').style.display = 'none';
+      document.getElementById('results').style.display = 'block';
+      clearResults(); showSpinner('Running analysis…');
+      setStep('step-planner', 'active', 'Running…');
+      setTimeout(() => { setStep('step-planner', 'done', '✓ Done'); setStep('step-analyzer', 'active', 'Running…') }, 900);
+      setTimeout(() => { setStep('step-analyzer', 'done', '✓ Done'); setStep('step-decision', 'active', 'Running…') }, 1800);
+      try {
+        const r = await fetch('/api/orchestrate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) });
+        const data = await r.json();
+        if (data.error) throw new Error(data.error);
+        setStep('step-decision', 'done', '✓ Done');
+        updateHeaderBadges(data);
+        renderResults(data);
+      } catch (e) {
+        setStep('step-decision', 'error', '✗ Error');
+        showError(e.message);
+      }
+    }
 
-async function runCustom(){
-  let input;
-  try{input=JSON.parse(document.getElementById('custom-input').value)}
-  catch(e){alert('Invalid JSON: '+e.message);return}
-  document.getElementById('input-editor').style.display='none';
-  document.getElementById('empty-state').style.display='none';
-  document.getElementById('results').style.display='block';
-  clearResults();showSpinner('Running analysis…');
-  setStep('step-planner','active','Running…');
-  setTimeout(()=>{setStep('step-planner','done','✓ Done');setStep('step-analyzer','active','Running…')},900);
-  setTimeout(()=>{setStep('step-analyzer','done','✓ Done');setStep('step-decision','active','Running…')},1800);
-  try{
-    const r=await fetch('/api/orchestrate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)});
-    const data=await r.json();
-    if(data.error)throw new Error(data.error);
-    setStep('step-decision','done','✓ Done');
-    updateHeaderBadges(data);
-    renderResults(data);
-  }catch(e){
-    setStep('step-decision','error','✗ Error');
-    showError(e.message);
-  }
-}
+    async function showInputEditor() {
+      document.getElementById('input-editor').style.display = 'block';
+      document.getElementById('empty-state').style.display = 'none';
+      await loadDemoIntoEditor();
+    }
+    function hideInputEditor() { document.getElementById('input-editor').style.display = 'none'; document.getElementById('empty-state').style.display = 'block'; }
 
-async function showInputEditor(){
-  document.getElementById('input-editor').style.display='block';
-  document.getElementById('empty-state').style.display='none';
-  await loadDemoIntoEditor();
-}
-function hideInputEditor(){document.getElementById('input-editor').style.display='none';document.getElementById('empty-state').style.display='block';}
+    async function loadDemoIntoEditor() {
+      const r = await fetch('/api/demo-input');
+      const d = await r.json();
+      document.getElementById('custom-input').value = JSON.stringify(d, null, 2);
+    }
 
-async function loadDemoIntoEditor(){
-  const r=await fetch('/api/demo-input');
-  const d=await r.json();
-  document.getElementById('custom-input').value=JSON.stringify(d,null,2);
-}
+    function clearResults() { document.getElementById('results').innerHTML = ''; }
 
-function clearResults(){document.getElementById('results').innerHTML='';}
+    function showSpinner(msg) {
+      document.getElementById('results').innerHTML = `<div class="spinner-wrap"><div class="spinner"></div><p class="spinner-text">${msg}</p><p style="color:var(--text-muted);font-size:.8rem;margin-top:.5rem">PLANNER → ANALYZER → DECISION AGENT</p></div>`;
+    }
 
-function showSpinner(msg){
-  document.getElementById('results').innerHTML=`<div class="spinner-wrap"><div class="spinner"></div><p class="spinner-text">${msg}</p><p style="color:var(--text-muted);font-size:.8rem;margin-top:.5rem">PLANNER → ANALYZER → DECISION AGENT</p></div>`;
-}
+    function showError(msg) {
+      document.getElementById('results').innerHTML = `<div style="background:var(--red-glow);border:1px solid var(--red);border-radius:var(--radius);padding:1.5rem;color:#ff6b6b"><strong>✗ Error:</strong> ${msg}</div>`;
+    }
 
-function showError(msg){
-  document.getElementById('results').innerHTML=`<div style="background:var(--red-glow);border:1px solid var(--red);border-radius:var(--radius);padding:1.5rem;color:#ff6b6b"><strong>✗ Error:</strong> ${msg}</div>`;
-}
+    function updateHeaderBadges(data) {
+      const d = data.decision_agent;
+      const colors = { PASS: '#10b981', RERUN: '#f59e0b', QUARANTINE: '#a855f7', BLOCK: '#ef4444' };
+      const rColors = { Low: '#10b981', Medium: '#f59e0b', High: '#ef4444' };
+      document.getElementById('header-badges').innerHTML = `
+    <div class="badge" style="color:${colors[d.ci_decision] || '#fff'};border-color:${colors[d.ci_decision] || '#fff'}30;background:${colors[d.ci_decision] || '#fff'}15">${d.ci_decision}</div>
+    <div class="badge" style="color:${rColors[d.release_risk] || '#fff'};border-color:${rColors[d.release_risk] || '#fff'}30;background:${rColors[d.release_risk] || '#fff'}15">Risk: ${d.release_risk}</div>`;
+    }
 
-function updateHeaderBadges(data){
-  const d=data.decision_agent;
-  const colors={PASS:'#10b981',RERUN:'#f59e0b',QUARANTINE:'#a855f7',BLOCK:'#ef4444'};
-  const rColors={Low:'#10b981',Medium:'#f59e0b',High:'#ef4444'};
-  document.getElementById('header-badges').innerHTML=`
-    <div class="badge" style="color:${colors[d.ci_decision]||'#fff'};border-color:${colors[d.ci_decision]||'#fff'}30;background:${colors[d.ci_decision]||'#fff'}15">${d.ci_decision}</div>
-    <div class="badge" style="color:${rColors[d.release_risk]||'#fff'};border-color:${rColors[d.release_risk]||'#fff'}30;background:${rColors[d.release_risk]||'#fff'}15">Risk: ${d.release_risk}</div>`;
-}
+    function renderResults(data) {
+      const { meta, planner, analyzer, decision_agent: da } = data;
+      const input_ = data._input || {};
+      const decisionEmoji = { PASS: '✅', RERUN: '🔄', QUARANTINE: '🚧', BLOCK: '🚫' }[da.ci_decision] || '❓';
+      const riskEmoji = { Low: '🟢', Medium: '🟡', High: '🔴' }[da.release_risk];
 
-function renderResults(data){
-  const {meta,planner,analyzer,decision_agent:da}=data;
-  const input_=data._input||{};
-  const decisionEmoji={PASS:'✅',RERUN:'🔄',QUARANTINE:'🚧',BLOCK:'🚫'}[da.ci_decision]||'❓';
-  const riskEmoji={Low:'🟢',Medium:'🟡',High:'🔴'}[da.release_risk];
-
-  document.getElementById('results').innerHTML=`
+      document.getElementById('results').innerHTML = `
   <!-- META -->
   <div class="meta-grid fade-in">
-    ${metaItem('Repo',meta.repo)}${metaItem('Branch',meta.branch)}
-    ${metaItem('CI Provider',meta.ci_provider)}${metaItem('Commit',meta.commit_sha.substring(0,10)+'…')}
-    ${metaItem('AI Provider',meta.ai_provider)}${metaItem('Run At',new Date(meta.orchestrated_at).toLocaleTimeString())}
+    ${metaItem('Repo', meta.repo)}${metaItem('Branch', meta.branch)}
+    ${metaItem('CI Provider', meta.ci_provider)}${metaItem('Commit', meta.commit_sha.substring(0, 10) + '…')}
+    ${metaItem('AI Provider', meta.ai_provider)}${metaItem('Run At', new Date(meta.orchestrated_at).toLocaleTimeString())}
   </div>
 
   <!-- DECISION BANNER -->
@@ -402,7 +1094,7 @@ function renderResults(data){
     <div>
       <div class="decision-title">${da.ci_decision}</div>
       <div class="decision-risk">${riskEmoji} Release Risk: ${da.release_risk}</div>
-      <div style="font-size:.85rem;color:var(--text-dim);margin-top:.4rem">${da.why[0]||''}</div>
+      <div style="font-size:.85rem;color:var(--text-dim);margin-top:.4rem">${da.why[0] || ''}</div>
     </div>
   </div>
 
@@ -411,7 +1103,7 @@ function renderResults(data){
 
   <!-- TABS -->
   <div class="tabs">
-    <button class="tab active" onclick="switchTab('failures')">🔍 Failures (${(analyzer.failures||[]).length})</button>
+    <button class="tab active" onclick="switchTab('failures')">🔍 Failures (${(analyzer.failures || []).length})</button>
     <button class="tab" onclick="switchTab('planner')">🧭 Planner</button>
     <button class="tab" onclick="switchTab('actions')">⚡ Actions & Selection</button>
     <button class="tab" onclick="switchTab('pr')">💬 PR Comment</button>
@@ -422,32 +1114,32 @@ function renderResults(data){
   <div id="tab-planner" class="tab-panel">${renderPlanner(planner)}</div>
   <div id="tab-actions" class="tab-panel">${renderActions(da)}</div>
   <div id="tab-pr" class="tab-panel">${renderPR(da)}</div>
-  <div id="tab-json" class="tab-panel"><div class="json-viewer">${escHtml(JSON.stringify(data,null,2))}</div></div>
+  <div id="tab-json" class="tab-panel"><div class="json-viewer">${escHtml(JSON.stringify(data, null, 2))}</div></div>
   `;
-}
+    }
 
-function metaItem(k,v){return`<div class="meta-item"><div class="meta-key">${k}</div><div class="meta-val">${v||'—'}</div></div>`;}
+    function metaItem(k, v) { return `<div class="meta-item"><div class="meta-key">${k}</div><div class="meta-val">${v || '—'}</div></div>`; }
 
-function renderStatCards(data){
-  const p=data.planner,a=data.analyzer,da=data.decision_agent;
-  const missing=p.missing_inputs.length;
-  const bugs=(a.failures||[]).filter(f=>f.failure_type==='ProductBug').length;
-  const flaky=(a.failures||[]).filter(f=>f.failure_type==='Flaky').length;
-  const avgConf=Math.round((a.failures||[]).reduce((s,f)=>s+f.confidence_percent,0)/Math.max(1,(a.failures||[]).length));
-  return`<div class="cards fade-in">
-    <div class="card ${missing>0?'yellow':'green'}"><div class="card-value" style="color:${missing>0?'var(--yellow)':'var(--green)'}">${missing}</div><div class="card-label">Missing Inputs</div></div>
-    <div class="card ${bugs>0?'red':'green'}"><div class="card-value" style="color:${bugs>0?'var(--red)':'var(--green)'}">${bugs}</div><div class="card-label">Product Bugs</div></div>
+    function renderStatCards(data) {
+      const p = data.planner, a = data.analyzer, da = data.decision_agent;
+      const missing = p.missing_inputs.length;
+      const bugs = (a.failures || []).filter(f => f.failure_type === 'ProductBug').length;
+      const flaky = (a.failures || []).filter(f => f.failure_type === 'Flaky').length;
+      const avgConf = Math.round((a.failures || []).reduce((s, f) => s + f.confidence_percent, 0) / Math.max(1, (a.failures || []).length));
+      return `<div class="cards fade-in">
+    <div class="card ${missing > 0 ? 'yellow' : 'green'}"><div class="card-value" style="color:${missing > 0 ? 'var(--yellow)' : 'var(--green)'}">${missing}</div><div class="card-label">Missing Inputs</div></div>
+    <div class="card ${bugs > 0 ? 'red' : 'green'}"><div class="card-value" style="color:${bugs > 0 ? 'var(--red)' : 'var(--green)'}">${bugs}</div><div class="card-label">Product Bugs</div></div>
     <div class="card cyan"><div class="card-value" style="color:var(--cyan)">${flaky}</div><div class="card-label">Flaky Tests</div></div>
     <div class="card purple"><div class="card-value" style="color:var(--purple)">${avgConf}%</div><div class="card-label">Avg AI Confidence</div></div>
-    <div class="card cyan"><div class="card-value" style="color:var(--cyan)">${(da.actions||[]).length}</div><div class="card-label">Actions Queued</div></div>
+    <div class="card cyan"><div class="card-value" style="color:var(--cyan)">${(da.actions || []).length}</div><div class="card-label">Actions Queued</div></div>
   </div>`;
-}
+    }
 
-function renderFailures(analyzer){
-  if(!analyzer.failures||!analyzer.failures.length)return`<div class="empty-state"><div class="empty-icon">✅</div><p>No failures to analyze</p></div>`;
-  const cards=(analyzer.failures||[]).map(f=>{
-    const fillColor={'ProductBug':'var(--red)','TestBug':'var(--yellow)','Environment':'var(--purple)','Flaky':'var(--cyan)','DataIssue':'var(--blue)','Unknown':'var(--text-muted)'}[f.failure_type]||'var(--text-dim)';
-    return`<div class="failure-card fade-in">
+    function renderFailures(analyzer) {
+      if (!analyzer.failures || !analyzer.failures.length) return `<div class="empty-state"><div class="empty-icon">✅</div><p>No failures to analyze</p></div>`;
+      const cards = (analyzer.failures || []).map(f => {
+        const fillColor = { 'ProductBug': 'var(--red)', 'TestBug': 'var(--yellow)', 'Environment': 'var(--purple)', 'Flaky': 'var(--cyan)', 'DataIssue': 'var(--blue)', 'Unknown': 'var(--text-muted)' }[f.failure_type] || 'var(--text-dim)';
+        return `<div class="failure-card fade-in">
       <div class="failure-card-header">
         <span class="failure-type-badge tb-${f.failure_type}">${f.failure_type}</span>
         <span class="failure-test-name">${f.test_name}</span>
@@ -462,73 +1154,74 @@ function renderFailures(analyzer){
           <span class="confidence-pct">${f.confidence_percent}%</span>
         </div>
         <div class="fix-box">💡 ${f.recommended_fix}</div>
-        ${f.evidence&&f.evidence.length?`<div class="evidence-list">${f.evidence.map(e=>`<div class="evidence-item">• ${escHtml(e)}</div>`).join('')}</div>`:''}
+        ${f.evidence && f.evidence.length ? `<div class="evidence-list">${f.evidence.map(e => `<div class="evidence-item">• ${escHtml(e)}</div>`).join('')}</div>` : ''}
       </div>
     </div>`;
-  }).join('');
+      }).join('');
 
-  const patterns=(analyzer.overall_patterns||[]).map(p=>`<div class="pattern-item"><span>📊</span><span>${p}</span></div>`).join('');
-  const risks=(analyzer.risk_notes||[]).map(r=>`<div class="pattern-item"><span>⚠️</span><span>${r}</span></div>`).join('');
+      const patterns = (analyzer.overall_patterns || []).map(p => `<div class="pattern-item"><span>📊</span><span>${p}</span></div>`).join('');
+      const risks = (analyzer.risk_notes || []).map(r => `<div class="pattern-item"><span>⚠️</span><span>${r}</span></div>`).join('');
 
-  return`<div class="failure-grid">${cards}</div>
-  ${patterns?`<div class="section" style="margin-top:1.5rem"><div class="section-header"><div class="section-icon" style="background:rgba(59,130,246,.1)">📊</div><div class="section-title">Overall Patterns</div></div><div class="pattern-list">${patterns}</div></div>`:''}
-  ${risks?`<div class="section"><div class="section-header"><div class="section-icon" style="background:rgba(245,158,11,.1)">⚠️</div><div class="section-title">Risk Notes</div></div><div class="pattern-list">${risks}</div></div>`:''}`;
-}
+      return `<div class="failure-grid">${cards}</div>
+  ${patterns ? `<div class="section" style="margin-top:1.5rem"><div class="section-header"><div class="section-icon" style="background:rgba(59,130,246,.1)">📊</div><div class="section-title">Overall Patterns</div></div><div class="pattern-list">${patterns}</div></div>` : ''}
+  ${risks ? `<div class="section"><div class="section-header"><div class="section-icon" style="background:rgba(245,158,11,.1)">⚠️</div><div class="section-title">Risk Notes</div></div><div class="pattern-list">${risks}</div></div>` : ''}`;
+    }
 
-function renderPlanner(planner){
-  const missing=planner.missing_inputs||[];
-  const checks=planner.checks_to_perform||[];
-  const priorities=planner.priorities||[];
-  return`
+    function renderPlanner(planner) {
+      const missing = planner.missing_inputs || [];
+      const checks = planner.checks_to_perform || [];
+      const priorities = planner.priorities || [];
+      return `
   <div class="section"><div class="section-header"><div class="section-icon" style="background:rgba(245,158,11,.1)">⚠️</div><div class="section-title">Missing Inputs</div><span class="section-count">${missing.length}</span></div>
-    ${missing.length?`<div class="tag-list">${missing.map(m=>`<span class="tag warn">⚠ ${m}</span>`).join('')}</div>`:`<span class="tag ok">✓ All inputs present</span>`}
+    ${missing.length ? `<div class="tag-list">${missing.map(m => `<span class="tag warn">⚠ ${m}</span>`).join('')}</div>` : `<span class="tag ok">✓ All inputs present</span>`}
   </div>
   <div class="section"><div class="section-header"><div class="section-icon" style="background:rgba(0,212,255,.1)">✅</div><div class="section-title">Checks to Perform</div><span class="section-count">${checks.length}</span></div>
-    <div class="pattern-list">${checks.map(c=>`<div class="pattern-item"><span>🔲</span><span>${c}</span></div>`).join('')}</div>
+    <div class="pattern-list">${checks.map(c => `<div class="pattern-item"><span>🔲</span><span>${c}</span></div>`).join('')}</div>
   </div>
   <div class="section"><div class="section-header"><div class="section-icon" style="background:rgba(168,85,247,.1)">🎯</div><div class="section-title">Priorities</div><span class="section-count">${priorities.length}</span></div>
-    <div class="pattern-list">${priorities.map((p,i)=>`<div class="pattern-item"><span style="font-weight:700;color:var(--cyan)">#${i+1}</span><span>${p}</span></div>`).join('')}</div>
+    <div class="pattern-list">${priorities.map((p, i) => `<div class="pattern-item"><span style="font-weight:700;color:var(--cyan)">#${i + 1}</span><span>${p}</span></div>`).join('')}</div>
   </div>`;
-}
+    }
 
-function renderActions(da){
-  const ts=da.test_selection||{};
-  const actions=(da.actions||[]).map(a=>`<div class="action-item fade-in">
-    <div class="action-icon">${actionIcons[a.action_type]||'⚙️'}</div>
-    <div><div class="action-type">${a.action_type.replace(/_/g,' ')}</div><div class="action-detail">${a.details}</div></div>
+    function renderActions(da) {
+      const ts = da.test_selection || {};
+      const actions = (da.actions || []).map(a => `<div class="action-item fade-in">
+    <div class="action-icon">${actionIcons[a.action_type] || '⚙️'}</div>
+    <div><div class="action-type">${a.action_type.replace(/_/g, ' ')}</div><div class="action-detail">${a.details}</div></div>
   </div>`).join('');
-  const specs=(ts.impacted_specs||[]).map(s=>`<span class="spec-tag">${s}</span>`).join('');
-  return`
-  <div class="section"><div class="section-header"><div class="section-icon" style="background:rgba(0,212,255,.1)">⚡</div><div class="section-title">Actions</div><span class="section-count">${(da.actions||[]).length}</span></div>
+      const specs = (ts.impacted_specs || []).map(s => `<span class="spec-tag">${s}</span>`).join('');
+      return `
+  <div class="section"><div class="section-header"><div class="section-icon" style="background:rgba(0,212,255,.1)">⚡</div><div class="section-title">Actions</div><span class="section-count">${(da.actions || []).length}</span></div>
     <div class="actions-list">${actions}</div>
   </div>
   <div class="section"><div class="section-header"><div class="section-icon" style="background:rgba(168,85,247,.1)">🎯</div><div class="section-title">Test Selection</div></div>
-    <span class="strategy-badge">Strategy: ${ts.strategy||'N/A'}</span>
-    <div style="font-size:.85rem;color:var(--text-dim);margin-bottom:.75rem">${ts.reasoning||''}</div>
-    ${specs?`<div class="spec-grid">${specs}</div>`:`<div style="color:var(--text-muted);font-size:.85rem">No specific impacted specs identified</div>`}
+    <span class="strategy-badge">Strategy: ${ts.strategy || 'N/A'}</span>
+    <div style="font-size:.85rem;color:var(--text-dim);margin-bottom:.75rem">${ts.reasoning || ''}</div>
+    ${specs ? `<div class="spec-grid">${specs}</div>` : `<div style="color:var(--text-muted);font-size:.85rem">No specific impacted specs identified</div>`}
   </div>`;
-}
+    }
 
-function renderPR(da){
-  const pr=da.pr_comment||{};
-  const bullets=(pr.bullets||[]).map(b=>`<li>${b}</li>`).join('');
-  const steps=(pr.next_steps||[]).map(s=>`<div class="pr-next-step"><span>→</span><span>${s}</span></div>`).join('');
-  return`<div class="pr-comment">
+    function renderPR(da) {
+      const pr = da.pr_comment || {};
+      const bullets = (pr.bullets || []).map(b => `<li>${b}</li>`).join('');
+      const steps = (pr.next_steps || []).map(s => `<div class="pr-next-step"><span>→</span><span>${s}</span></div>`).join('');
+      return `<div class="pr-comment">
     <div class="pr-comment-header">🐙 GitHub PR Comment Preview</div>
     <div class="pr-comment-body">
-      <div class="pr-summary">${pr.summary||''}</div>
-      ${bullets?`<ul class="pr-bullets">${bullets}</ul>`:''}
-      ${steps?`<div style="font-size:.82rem;font-weight:600;color:var(--text-dim);margin-bottom:.5rem">Next Steps:</div><div class="pr-next-steps">${steps}</div>`:''}
+      <div class="pr-summary">${pr.summary || ''}</div>
+      ${bullets ? `<ul class="pr-bullets">${bullets}</ul>` : ''}
+      ${steps ? `<div style="font-size:.82rem;font-weight:600;color:var(--text-dim);margin-bottom:.5rem">Next Steps:</div><div class="pr-next-steps">${steps}</div>` : ''}
     </div>
   </div>`;
-}
+    }
 
-function switchTab(name){
-  document.querySelectorAll('.tab').forEach((t,i)=>{t.classList.toggle('active',['failures','planner','actions','pr','json'][i]===name)});
-  document.querySelectorAll('.tab-panel').forEach(p=>{p.classList.toggle('active',p.id==='tab-'+name)});
-}
+    function switchTab(name) {
+      document.querySelectorAll('.tab').forEach((t, i) => { t.classList.toggle('active', ['failures', 'planner', 'actions', 'pr', 'json'][i] === name) });
+      document.querySelectorAll('.tab-panel').forEach(p => { p.classList.toggle('active', p.id === 'tab-' + name) });
+    }
 
-function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-</script>
+    function escHtml(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }
+  </script>
 </body>
+
 </html>

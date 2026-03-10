@@ -45,6 +45,7 @@ Rules:
 - release_risk must be exactly one of: Low, Medium, High
 - impacted_specs must only contain values from the provided spec_list
 - pr_comment must be short and actionable (suitable for GitHub PR)
+- IMPORTANT: If any ProductBug is detected in a critical spec (like smoke tests), the decision MUST be BLOCK.
 - Return ONLY valid JSON
 
 PLANNER OUTPUT:
@@ -81,10 +82,10 @@ function decisionRuleBased({ input, plannerOutput, analyzerOutput }) {
         ci_decision = 'PASS';
         release_risk = 'Low';
         why.push('All tests passed with no failures or skips.');
-    } else if (hasProductBug && hasHighConfidenceBug) {
+    } else if (hasProductBug) {
         ci_decision = 'BLOCK';
         release_risk = 'High';
-        why.push('High-confidence ProductBug failure detected — blocking merge to protect main branch.');
+        why.push('ProductBug failure(s) detected — blocking merge to protect main branch.');
         why.push(`${failures.filter(f => f.failure_type === 'ProductBug').length} ProductBug failure(s) require developer investigation.`);
         actions.push({ action_type: 'open_bug', details: `Create bug tickets for: ${failures.filter(f => f.failure_type === 'ProductBug').map(f => f.test_name).join(', ')}` });
         actions.push({ action_type: 'notify_team', details: 'Alert dev team via Slack/Teams with failure analysis report' });

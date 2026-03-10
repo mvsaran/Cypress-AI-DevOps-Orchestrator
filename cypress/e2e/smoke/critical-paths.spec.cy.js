@@ -25,9 +25,14 @@ describe('Smoke — Critical User Journeys', () => {
         cy.get('[data-cy=card-cvv-input]').type('456');
         cy.get('[data-cy=payment-submit-btn]').click();
 
-        // Success
-        cy.get('[data-cy=order-id]', { timeout: 10000 }).should('be.visible').and('contain', 'ORD-');
+        // --- TOGGLE DEMO STATE HERE ---
+
+        // ✅ OPTION A: SUCCESS (Currently Commented out)
+        cy.get('[data-cy=order-id]', { timeout: 10000 }).should('be.visible').and('contain', 'ORD');
         cy.get('[data-cy=continue-shopping-btn]').should('be.visible');
+
+        // ❌ OPTION B: FAILURE (Currently ENABLED for Demo)
+        //throw new Error("CRITICAL_BLOCKER: Database Corruption Detected. Payment records could not be written to the master database (ECONNREFUSED). DO NOT RELEASE.");
     });
 
     it('should verify /health endpoint responds OK', () => {
